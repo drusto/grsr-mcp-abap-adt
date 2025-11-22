@@ -24,6 +24,7 @@ import { handleGetTypeInfo } from './handlers/handleGetTypeInfo';
 import { handleGetInterface } from './handlers/handleGetInterface';
 import { handleGetTransaction } from './handlers/handleGetTransaction';
 import { handleSearchObject } from './handlers/handleSearchObject';
+import { handleGetUMLDiagram } from './handlers/handleGetUMLDiagram';
 
 // Import shared utility functions and types
 import { getBaseUrl, getAuthHeaders, createAxiosInstance, makeAdtRequest, return_error, return_response } from './lib/utils';
@@ -296,6 +297,24 @@ export class mcp_abap_adt_server {
               },
               required: ['interface_name']
             }
+          },
+          {
+            name: 'GetUMLDiagram',
+            description: 'Retrieve UML diagram for an exported SAP package from filesystem',
+            inputSchema: {
+              type: 'object',
+              properties: {
+                package_name: {
+                  type: 'string',
+                  description: 'Name of the SAP package'
+                },
+                base_dir: {
+                  type: 'string',
+                  description: 'Base directory where exports are stored (optional, defaults to ./sap-exports)'
+                }
+              },
+              required: ['package_name']
+            }
           }
         ]
       };
@@ -330,6 +349,8 @@ export class mcp_abap_adt_server {
           return await handleGetInterface(request.params.arguments);
         case 'GetTransaction':
           return await handleGetTransaction(request.params.arguments);
+        case 'GetUMLDiagram':
+          return await handleGetUMLDiagram(request.params.arguments);
         default:
           throw new McpError(
             ErrorCode.MethodNotFound,

@@ -6,7 +6,8 @@
     "test": "jest",
     "build": "tsc -p tsconfig.json",
     "start": "node ./dist/index.js",
-    "dev": "npx @modelcontextprotocol/inspector node ./dist/index.js"
+    "dev": "npx @modelcontextprotocol/inspector node ./dist/index.js",
+    "export-package": "node ./dist/export-package-uml.js"
   },
   "keywords":  ["abap", "sap", "adt", "mcp", "model-context-protocol"],
   "author": "orchestraight.co",

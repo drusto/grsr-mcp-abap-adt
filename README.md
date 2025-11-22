@@ -211,3 +211,58 @@ This server provides the following tools, which can be used through Cline (or an
 | `SearchObject`      | Search for ABAP objects using quick search.       | `query` (string), `maxResults` (number, optional, default 100)     | `@tool SearchObject query=ZMY* maxResults=20`              |
 | `GetInterface`      | Retrieve ABAP interface source code.              | `interface_name` (string): Name of the ABAP interface.             | `@tool GetInterface interface_name=ZIF_MY_INTERFACE`       |
 | `GetTransaction`    | Retrieve ABAP transaction details.                | `transaction_name` (string): Name of the ABAP transaction.         | `@tool GetTransaction transaction_name=ZMY_TRANSACTION`    |
+| `GetUMLDiagram`     | Retrieve UML diagram for an exported SAP package. | `package_name` (string), `base_dir` (string, optional)             | `@tool GetUMLDiagram package_name=Z_MY_PACKAGE`            |
+
+## 7. SAP Package UML Export (Standalone Tool)
+
+This repository includes a powerful standalone tool to export entire SAP packages with all their classes and automatically generate UML diagrams using PlantUML.
+
+### Features
+
+- **Recursive Package Export**: Reads all subpackages and their classes recursively
+- **Class Export**: Saves each class as a separate `.abap` file
+- **PlantUML Generation**: Automatically creates UML class diagrams with:
+  - Class attributes and methods with visibility markers (+/-/#)
+  - Static elements marked with `{static}`
+  - Inheritance relationships (from `INHERITING FROM`)
+  - Interface implementations (from `INTERFACES`)
+  - Associations (from `TYPE REF TO`)
+- **MCP Integration**: Load saved UML diagrams via the `GetUMLDiagram` tool
+
+### Usage
+
+```bash
+# Build the project first
+npm run build
+
+# Export a package
+npm run export-package <PACKAGE_NAME> [OUTPUT_DIR]
+
+# Example
+npm run export-package Z_MY_PACKAGE ./output
+```
+
+If no output directory is specified, exports go to `./sap-exports/<PACKAGE_NAME>`.
+
+### Output Structure
+
+```
+sap-exports/
+└── Z_MY_PACKAGE/
+    ├── classes/
+    │   ├── ZCL_CLASS1.abap
+    │   ├── ZCL_CLASS2.abap
+    │   └── ZIF_INTERFACE1.abap
+    ├── uml/
+    │   └── Z_MY_PACKAGE_uml.puml
+    └── metadata.json
+```
+
+### Viewing UML Diagrams
+
+The generated PlantUML diagrams can be visualized using:
+- [PlantUML Online Server](http://www.plantuml.com/plantuml/uml/)
+- VS Code PlantUML Extension (press `Alt + D` for preview)
+- Command line: `java -jar plantuml.jar <file>.puml`
+
+For detailed documentation, see [UML-EXPORT.md](UML-EXPORT.md).
